@@ -6,8 +6,7 @@
 
 declare(strict_types=1);
 
-class StudentRecord
-{
+class StudentRecord {
     
     public function __construct(public readonly string $studentId, private string $name) {
 
@@ -19,8 +18,7 @@ class StudentRecord
     }
 
 
-    public function setName(string $name): void
-    {
+    public function setName(string $name): void {
         $name = trim($name);
         if ($name === '') {
             throw new InvalidArgumentException(
@@ -30,13 +28,11 @@ class StudentRecord
         $this->name = $name;
     }
 
-    public function getName(): string
-    {
+    public function getName(): string {
         return $this->name;
     }
   
-    public function addScore(string $courseCode, float $score): bool
-    {
+    public function addScore(string $courseCode, float $score): bool {
       
         if (!preg_match('/^[A-Z]{4} \d{3}$/', $courseCode)) {
             return false;
@@ -55,19 +51,16 @@ class StudentRecord
 
     private array $scores = [];
 
-    public function getScores(): array
-    {
+    public function getScores(): array {
         return $this->scores;
     }
 
-    public function getCourseCount(): int
-    {
+    public function getCourseCount(): int {
         return count($this->scores);
     }
 
     
-    public function getAverage(): float
-    {
+    public function getAverage(): float {
         if (count($this->scores) === 0) {
             return 0.0;
         }
@@ -78,8 +71,7 @@ class StudentRecord
     }
 
 
-    public function getGrade(string $courseCode): string
-    {
+    public function getGrade(string $courseCode): string {
         if (!array_key_exists($courseCode, $this->scores)) {
             return "N/A";
         }
